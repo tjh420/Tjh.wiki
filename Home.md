@@ -10,7 +10,9 @@ eg:`SysUser user = (SysUser) request.getSession().getAttribute("sysUser");`
 3. session实现原理
 * 服务器是如何实现一个session为一个用户浏览器服务的？
     服务器创建session出来后，会把session的id号，以cookie的形式回写给客户机，这样，只要客户机的浏览器不关，再去访问服务器时，都会带着session的id号去，服务器发现客户机浏览器带session id过来了，就会使用内存中与之对应的session为之服务。可以用如下的代码证明：
-`package xdp.gacl.session;
+
+`
+package xdp.gacl.session;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -41,7 +43,8 @@ public class SessionDemo1 extends HttpServlet {
             throws ServletException, IOException {
         doGet(request, response);
     }
-}`
+}
+`
 
 
 
