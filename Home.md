@@ -10,20 +10,17 @@ eg:`SysUser user = (SysUser) request.getSession().getAttribute("sysUser");`
 3. session实现原理
 * 服务器是如何实现一个session为一个用户浏览器服务的？
     服务器创建session出来后，会把session的id号，以cookie的形式回写给客户机，这样，只要客户机的浏览器不关，再去访问服务器时，都会带着session的id号去，服务器发现客户机浏览器带session id过来了，就会使用内存中与之对应的session为之服务。可以用如下的代码证明：
-`package xdp.gacl.session;
 
+`package xdp.gacl.session;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
 public class SessionDemo1 extends HttpServlet {
-
     public void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         response.setCharacterEncoding("UTF=8");
         response.setContentType("text/html;charset=UTF-8");
         //使用request对象的getSession()获取session，如果session不存在则创建一个
@@ -39,9 +36,11 @@ public class SessionDemo1 extends HttpServlet {
             response.getWriter().print("服务器已经存在该session了，session的id是："+sessionId);
         }
     }
-
     public void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         doGet(request, response);
     }
 }`
+
+
+[JavaWeb学习总结(十二)——Session](http://www.cnblogs.com/xdp-gacl/p/3855702.html)
