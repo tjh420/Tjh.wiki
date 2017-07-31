@@ -15,20 +15,25 @@ SpringMVC中四个基本注解：
  
 示例：
 1.  控制层
+
 @Controller // 注释为controller
+
 @RequestMapping("/login")
 public class LoginAction {
  
  @Autowired  
  @Qualifier("userService") //注释指定注入 Bean 
+
  private IUserService userService;
  
  。。。。。。 其他略 。。。。。。
 }
  
 2.  业务逻辑层
+
 @Service("userService")
 public class UserServiceImpl implements IUserService {
+
     @Autowired
     @Qualifier("userDao")
     private IUserDao userDao;  
@@ -38,14 +43,19 @@ public class UserServiceImpl implements IUserService {
 }
  
 3.  持久层
+
 @Repository("userDao")
 public class UserDaoImpl implements IUserDao {
+
  private static Logger logger = LoggerFactory.getLogger(UserDaoImpl.class);
+
  private DataSource dataSource;  
-    private JdbcTemplate template;  
+
+ private JdbcTemplate template;  
       
     @Autowired  
     public UserDaoImpl(DataSource dataSource){  
+
         this.dataSource= dataSource;  
         template = new JdbcTemplate(this.dataSource);  
     }
