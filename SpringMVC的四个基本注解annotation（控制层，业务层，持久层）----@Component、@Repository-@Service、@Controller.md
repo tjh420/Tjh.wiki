@@ -7,6 +7,7 @@ SpringMVC中四个基本注解：
 @Controller   控制层，就是我们的action层
 @Service        业务逻辑层，就是我们的service或者manager层
 @Repository  持久层，就是我们常说的DAO层
+ 
 而@Component  （字面意思就是组件），它在你确定不了事哪一个层的时候使用。
  
 其实，这四个注解的效果都是一样的，spring都会把它们当做需要注入的Bean加载在上下文中；
@@ -14,7 +15,7 @@ SpringMVC中四个基本注解：
  
 示例：
 1.  控制层
-`@Controller // 注释为controller
+@Controller // 注释为controller
 @RequestMapping("/login")
 public class LoginAction {
  
@@ -23,10 +24,10 @@ public class LoginAction {
  private IUserService userService;
  
  。。。。。。 其他略 。。。。。。
-}`
+}
  
 2.  业务逻辑层
-`@Service("userService")
+@Service("userService")
 public class UserServiceImpl implements IUserService {
     @Autowired
     @Qualifier("userDao")
@@ -34,10 +35,10 @@ public class UserServiceImpl implements IUserService {
  
  
  。。。。。。 其他略 。。。。。。
-}`
+}
  
 3.  持久层
-`@Repository("userDao")
+@Repository("userDao")
 public class UserDaoImpl implements IUserDao {
  private static Logger logger = LoggerFactory.getLogger(UserDaoImpl.class);
  private DataSource dataSource;  
@@ -50,4 +51,4 @@ public class UserDaoImpl implements IUserDao {
     }
  
  。。。。。。 其他略 。。。。。。
-}`
+}
